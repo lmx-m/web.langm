@@ -7,7 +7,7 @@
   const t = location.hash.slice(1);
   const scheme = 'langm://promo?token=' + encodeURIComponent(t);
   const intent = 'intent://promo?token=' + encodeURIComponent(t) +
-    '#Intent;scheme=langm;package=com.langm.app;end';
+    '#Intent;scheme=langm;package=com.lang_m.app;end';
   const link = /Android/i.test(navigator.userAgent) ? intent : scheme;
   document.getElementById('go').href = link;
   if (t) location.href = link;

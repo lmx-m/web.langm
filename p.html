@@ -1,0 +1,14 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open langM</title>
+<p>Tap the button to activate your langM promo.</p>
+<a id="go" href="#" style="font-size:20px;padding:12px 20px;border:1px solid">Open langM</a>
+<script>
+  const t = location.hash.slice(1);
+  const scheme = 'langm://promo?token=' + encodeURIComponent(t);
+  const intent = 'intent://promo?token=' + encodeURIComponent(t) +
+    '#Intent;scheme=langm;package=com.langm.app;end';
+  const link = /Android/i.test(navigator.userAgent) ? intent : scheme;
+  document.getElementById('go').href = link;
+  if (t) location.href = link;
+</script>
